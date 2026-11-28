@@ -89,15 +89,23 @@ func _on_main_area_gui_input(event: InputEvent) -> void:
 		if touchEvent.pressed:
 			var frequency: float = calculate_frequency(touchEvent.position.x)
 			voices[touchEvent.index].note_on(frequency)
-			label.text = "%.2f" % frequency
+			update_label()
 		else:
 			voices[touchEvent.index].note_off()
 	if event is InputEventScreenDrag:
 		var dragEvent: InputEventScreenDrag = event
 		var frequency: float = calculate_frequency(dragEvent.position.x)
 		voices[dragEvent.index].sweep_to(frequency, 0)
-		label.text = "%.2f" % frequency
+		update_label()
 
+func update_label() -> void:
+	var frequencies: Array[String]
+	for v in voices:
+		if v.is_active():
+			frequencies.append("%.2f" % v._frequency)
+	frequencies.sort()
+	label.text = "  ".join(frequencies)
+	
 func load_config() -> void:
 	var filename: String = "user://%s.cfg" % board_name
 	var config_file: ConfigFile = ConfigFile.new()	

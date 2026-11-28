@@ -226,7 +226,6 @@ size_flags_vertical = 8
 
 [node name="CloseButton" type="Button" parent="MarginContainer/MarginContainer/VBoxContainer/HBoxContainerButtons" unique_id=59519976]
 layout_mode = 2
-size_flags_horizontal = 4
 size_flags_vertical = 10
 theme_override_font_sizes/font_size = 60
 text = "Close"
