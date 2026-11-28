@@ -13,7 +13,7 @@ var delay_seconds: float = 0.25:
 		delay_seconds = value
 var feedback_level: float = 0.35:
 	set(value):
-		if _valid_range(value, 0.0, 0.95, "feedback_level"):
+		if _valid_range(value, 0.0, 1, "feedback_level"):
 			feedback_level = value
 
 var _delay := PackedFloat32Array()

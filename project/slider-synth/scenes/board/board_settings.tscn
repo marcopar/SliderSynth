@@ -139,7 +139,7 @@ text = "Attack"
 
 [node name="Slider" parent="MarginContainer/MarginContainer/VBoxContainer/GridContainer/Attack/PanelContainer/VBoxContainer" parent_id_path=PackedInt32Array(170201989, 671882150) index="1" unique_id=1804668453]
 max_value = 10.0
-step = 0.1
+step = 0.01
 
 [node name="Decay" parent="MarginContainer/MarginContainer/VBoxContainer/GridContainer" unique_id=2036550437 instance=ExtResource("6_youy0")]
 layout_mode = 2
@@ -149,7 +149,7 @@ text = "Decay"
 
 [node name="Slider" parent="MarginContainer/MarginContainer/VBoxContainer/GridContainer/Decay/PanelContainer/VBoxContainer" parent_id_path=PackedInt32Array(2036550437, 671882150) index="1" unique_id=1804668453]
 max_value = 10.0
-step = 0.1
+step = 0.01
 
 [node name="Sustain" parent="MarginContainer/MarginContainer/VBoxContainer/GridContainer" unique_id=1266772446 instance=ExtResource("6_youy0")]
 layout_mode = 2
@@ -169,7 +169,7 @@ text = "Release"
 
 [node name="Slider" parent="MarginContainer/MarginContainer/VBoxContainer/GridContainer/Release/PanelContainer/VBoxContainer" parent_id_path=PackedInt32Array(2121851299, 671882150) index="1" unique_id=1804668453]
 max_value = 10.0
-step = 0.1
+step = 0.01
 
 [node name="EchoDelay" parent="MarginContainer/MarginContainer/VBoxContainer/GridContainer" unique_id=1475119451 instance=ExtResource("6_youy0")]
 layout_mode = 2
@@ -189,7 +189,7 @@ layout_mode = 2
 text = "Echo feedback"
 
 [node name="Slider" parent="MarginContainer/MarginContainer/VBoxContainer/GridContainer/EchoFeedback/PanelContainer/VBoxContainer" parent_id_path=PackedInt32Array(998686086, 671882150) index="1" unique_id=1804668453]
-max_value = 0.95
+max_value = 1.0
 step = 0.01
 value = 0.35
 
@@ -224,22 +224,28 @@ border_color = Color(0.40146014, 0.40146014, 0.40146014, 1)
 layout_mode = 2
 size_flags_vertical = 8
 
-[node name="ApplyButton" type="Button" parent="MarginContainer/MarginContainer/VBoxContainer/HBoxContainerButtons" unique_id=1829292148]
-layout_mode = 2
-size_flags_horizontal = 0
-size_flags_vertical = 10
-theme_override_font_sizes/font_size = 60
-text = "Apply"
-
 [node name="CloseButton" type="Button" parent="MarginContainer/MarginContainer/VBoxContainer/HBoxContainerButtons" unique_id=59519976]
 layout_mode = 2
-size_flags_horizontal = 8
+size_flags_horizontal = 4
 size_flags_vertical = 10
 theme_override_font_sizes/font_size = 60
 text = "Close"
 
+[connection signal="toggled" from="MarginContainer/MarginContainer/VBoxContainer/HBoxContainerWaveforms/SineButton" to="." method="_on_settings_changed"]
+[connection signal="toggled" from="MarginContainer/MarginContainer/VBoxContainer/HBoxContainerWaveforms/SquareButton" to="." method="_on_settings_changed"]
+[connection signal="toggled" from="MarginContainer/MarginContainer/VBoxContainer/HBoxContainerWaveforms/TriangleButton" to="." method="_on_settings_changed"]
+[connection signal="toggled" from="MarginContainer/MarginContainer/VBoxContainer/HBoxContainerWaveforms/SawtoothButton" to="." method="_on_settings_changed"]
+[connection signal="toggled" from="MarginContainer/MarginContainer/VBoxContainer/HBoxContainerWaveforms/ReverseSawtoothButton" to="." method="_on_settings_changed"]
 [connection signal="value_changed" from="MarginContainer/MarginContainer/VBoxContainer/GridContainer/FirstOctave/PanelContainer/VBoxContainer/Slider" to="." method="_on_first_octave_slider_value_changed"]
-[connection signal="pressed" from="MarginContainer/MarginContainer/VBoxContainer/HBoxContainerButtons/ApplyButton" to="." method="_on_apply_button_pressed"]
+[connection signal="value_changed" from="MarginContainer/MarginContainer/VBoxContainer/GridContainer/NumberOfOctaves/PanelContainer/VBoxContainer/Slider" to="." method="_on_slider_value_changed"]
+[connection signal="value_changed" from="MarginContainer/MarginContainer/VBoxContainer/GridContainer/Attack/PanelContainer/VBoxContainer/Slider" to="." method="_on_slider_value_changed"]
+[connection signal="value_changed" from="MarginContainer/MarginContainer/VBoxContainer/GridContainer/Decay/PanelContainer/VBoxContainer/Slider" to="." method="_on_slider_value_changed"]
+[connection signal="value_changed" from="MarginContainer/MarginContainer/VBoxContainer/GridContainer/Sustain/PanelContainer/VBoxContainer/Slider" to="." method="_on_slider_value_changed"]
+[connection signal="value_changed" from="MarginContainer/MarginContainer/VBoxContainer/GridContainer/Release/PanelContainer/VBoxContainer/Slider" to="." method="_on_slider_value_changed"]
+[connection signal="value_changed" from="MarginContainer/MarginContainer/VBoxContainer/GridContainer/EchoDelay/PanelContainer/VBoxContainer/Slider" to="." method="_on_slider_value_changed"]
+[connection signal="value_changed" from="MarginContainer/MarginContainer/VBoxContainer/GridContainer/EchoFeedback/PanelContainer/VBoxContainer/Slider" to="." method="_on_slider_value_changed"]
+[connection signal="value_changed" from="MarginContainer/MarginContainer/VBoxContainer/GridContainer/ReverbRoomSize/PanelContainer/VBoxContainer/Slider" to="." method="_on_slider_value_changed"]
+[connection signal="value_changed" from="MarginContainer/MarginContainer/VBoxContainer/GridContainer/ReverbDampingLevel/PanelContainer/VBoxContainer/Slider" to="." method="_on_slider_value_changed"]
 [connection signal="pressed" from="MarginContainer/MarginContainer/VBoxContainer/HBoxContainerButtons/CloseButton" to="." method="_on_close_button_pressed"]
 
 [editable path="MarginContainer/MarginContainer/VBoxContainer/GridContainer/FirstOctave"]

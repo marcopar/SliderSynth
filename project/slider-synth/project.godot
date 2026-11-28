@@ -14,7 +14,12 @@ config/name="SliderSynth"
 config/version="3.0.0"
 run/main_scene="uid://cc6lk7vc8gjft"
 config/features=PackedStringArray("4.7", "GL Compatibility")
+boot_splash/image="uid://bgig4ps8oib55"
 config/icon="uid://bj4ojl4c5am40"
+
+[autoload]
+
+SignalManager="*uid://d4jm2iv2gtl8w"
 
 [display]
 

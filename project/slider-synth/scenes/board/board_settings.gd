@@ -102,3 +102,11 @@ func _on_first_octave_slider_value_changed(value: float) -> void:
 
 func _on_apply_button_pressed() -> void:
 	set_board_values(test_board)
+
+
+func _on_settings_changed(toggled_on: bool) -> void:
+	set_board_values(test_board)
+
+
+func _on_slider_value_changed(value: float) -> void:
+	set_board_values(test_board)
