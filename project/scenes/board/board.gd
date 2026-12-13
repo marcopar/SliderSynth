@@ -29,9 +29,13 @@ var sustain: float = 0.7
 @export
 var release: float = 0.1
 @export
+var echo_wet: float = 0.25
+@export
 var echo_delay: float = 0.25
 @export
 var echo_feedback: float = 0.35
+@export
+var reverb_wet: float = 0.25
 @export
 var reverb_room_size: float = 0.5
 @export
@@ -65,14 +69,16 @@ func build_effects() -> void:
 	var echo: SynthEcho = synth.create_echo()
 	var reverb: SynthReverb = synth.create_reverb()
 
-	if echo_delay == 0:
+	echo.wet_level = echo_wet
+	if echo_wet == 0:
 		echo.enabled = false
 	else:
 		echo.enabled = true
 		echo.delay_seconds = echo_delay
 		echo.feedback_level = echo_feedback
 		
-	if reverb_room_size == 0:
+	reverb.wet_level = reverb_wet
+	if reverb_wet == 0:
 		reverb.enabled = false
 	else:
 		reverb.enabled = true

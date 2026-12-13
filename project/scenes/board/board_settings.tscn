@@ -44,7 +44,7 @@ theme_override_constants/margin_bottom = 10
 
 [node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/MarginContainer" unique_id=523825]
 layout_mode = 2
-theme_override_constants/separation = 20
+theme_override_constants/separation = 10
 
 [node name="HBoxContainerWaveforms" type="HBoxContainer" parent="MarginContainer/MarginContainer/VBoxContainer" unique_id=896394828]
 layout_mode = 2
@@ -103,8 +103,6 @@ expand_icon = true
 
 [node name="GridContainer" type="GridContainer" parent="MarginContainer/MarginContainer/VBoxContainer" unique_id=1795305821]
 layout_mode = 2
-theme_override_constants/h_separation = 10
-theme_override_constants/v_separation = 10
 columns = 2
 
 [node name="FirstOctave" parent="MarginContainer/MarginContainer/VBoxContainer/GridContainer" unique_id=2034496834 instance=ExtResource("6_youy0")]
@@ -171,16 +169,49 @@ text = "Release"
 max_value = 10.0
 step = 0.01
 
-[node name="EchoDelay" parent="MarginContainer/MarginContainer/VBoxContainer/GridContainer" unique_id=1475119451 instance=ExtResource("6_youy0")]
+[node name="EchoWet" parent="MarginContainer/MarginContainer/VBoxContainer/GridContainer" unique_id=1475119451 instance=ExtResource("6_youy0")]
 layout_mode = 2
 
-[node name="Label" parent="MarginContainer/MarginContainer/VBoxContainer/GridContainer/EchoDelay/PanelContainer/VBoxContainer/HBoxContainer" parent_id_path=PackedInt32Array(1475119451, 714571369) index="0" unique_id=1930934504]
-text = "Echo delay (0=OFF)"
+[node name="Label" parent="MarginContainer/MarginContainer/VBoxContainer/GridContainer/EchoWet/PanelContainer/VBoxContainer/HBoxContainer" parent_id_path=PackedInt32Array(1475119451, 714571369) index="0" unique_id=1930934504]
+text = "Echo wet level"
 
-[node name="Slider" parent="MarginContainer/MarginContainer/VBoxContainer/GridContainer/EchoDelay/PanelContainer/VBoxContainer" parent_id_path=PackedInt32Array(1475119451, 671882150) index="1" unique_id=1804668453]
+[node name="Slider" parent="MarginContainer/MarginContainer/VBoxContainer/GridContainer/EchoWet/PanelContainer/VBoxContainer" parent_id_path=PackedInt32Array(1475119451, 671882150) index="1" unique_id=1804668453]
+max_value = 1.0
+step = 0.01
+value = 0.25
+
+[node name="ReverbWet" parent="MarginContainer/MarginContainer/VBoxContainer/GridContainer" unique_id=1977353596 instance=ExtResource("6_youy0")]
+layout_mode = 2
+
+[node name="Label" parent="MarginContainer/MarginContainer/VBoxContainer/GridContainer/ReverbWet/PanelContainer/VBoxContainer/HBoxContainer" parent_id_path=PackedInt32Array(1977353596, 714571369) index="0" unique_id=1930934504]
+text = "Reverb wet level"
+
+[node name="Slider" parent="MarginContainer/MarginContainer/VBoxContainer/GridContainer/ReverbWet/PanelContainer/VBoxContainer" parent_id_path=PackedInt32Array(1977353596, 671882150) index="1" unique_id=1804668453]
+max_value = 1.0
+step = 0.01
+value = 0.25
+
+[node name="EchoDelay" parent="MarginContainer/MarginContainer/VBoxContainer/GridContainer" unique_id=55330426 instance=ExtResource("6_youy0")]
+layout_mode = 2
+
+[node name="Label" parent="MarginContainer/MarginContainer/VBoxContainer/GridContainer/EchoDelay/PanelContainer/VBoxContainer/HBoxContainer" parent_id_path=PackedInt32Array(55330426, 714571369) index="0" unique_id=1930934504]
+text = "Echo delay"
+
+[node name="Slider" parent="MarginContainer/MarginContainer/VBoxContainer/GridContainer/EchoDelay/PanelContainer/VBoxContainer" parent_id_path=PackedInt32Array(55330426, 671882150) index="1" unique_id=1804668453]
 max_value = 5.0
 step = 0.01
 value = 0.25
+
+[node name="ReverbRoomSize" parent="MarginContainer/MarginContainer/VBoxContainer/GridContainer" unique_id=1676577660 instance=ExtResource("6_youy0")]
+layout_mode = 2
+
+[node name="Label" parent="MarginContainer/MarginContainer/VBoxContainer/GridContainer/ReverbRoomSize/PanelContainer/VBoxContainer/HBoxContainer" parent_id_path=PackedInt32Array(1676577660, 714571369) index="0" unique_id=1930934504]
+text = "Reverb room size"
+
+[node name="Slider" parent="MarginContainer/MarginContainer/VBoxContainer/GridContainer/ReverbRoomSize/PanelContainer/VBoxContainer" parent_id_path=PackedInt32Array(1676577660, 671882150) index="1" unique_id=1804668453]
+max_value = 1.0
+step = 0.01
+value = 0.5
 
 [node name="EchoFeedback" parent="MarginContainer/MarginContainer/VBoxContainer/GridContainer" unique_id=998686086 instance=ExtResource("6_youy0")]
 layout_mode = 2
@@ -192,17 +223,6 @@ text = "Echo feedback"
 max_value = 1.0
 step = 0.01
 value = 0.35
-
-[node name="ReverbRoomSize" parent="MarginContainer/MarginContainer/VBoxContainer/GridContainer" unique_id=1977353596 instance=ExtResource("6_youy0")]
-layout_mode = 2
-
-[node name="Label" parent="MarginContainer/MarginContainer/VBoxContainer/GridContainer/ReverbRoomSize/PanelContainer/VBoxContainer/HBoxContainer" parent_id_path=PackedInt32Array(1977353596, 714571369) index="0" unique_id=1930934504]
-text = "Reverb room size (0=OFF)"
-
-[node name="Slider" parent="MarginContainer/MarginContainer/VBoxContainer/GridContainer/ReverbRoomSize/PanelContainer/VBoxContainer" parent_id_path=PackedInt32Array(1977353596, 671882150) index="1" unique_id=1804668453]
-max_value = 1.0
-step = 0.01
-value = 0.5
 
 [node name="ReverbDampingLevel" parent="MarginContainer/MarginContainer/VBoxContainer/GridContainer" unique_id=80925114 instance=ExtResource("6_youy0")]
 layout_mode = 2
@@ -241,9 +261,11 @@ text = "Close"
 [connection signal="value_changed" from="MarginContainer/MarginContainer/VBoxContainer/GridContainer/Decay/PanelContainer/VBoxContainer/Slider" to="." method="_on_slider_value_changed"]
 [connection signal="value_changed" from="MarginContainer/MarginContainer/VBoxContainer/GridContainer/Sustain/PanelContainer/VBoxContainer/Slider" to="." method="_on_slider_value_changed"]
 [connection signal="value_changed" from="MarginContainer/MarginContainer/VBoxContainer/GridContainer/Release/PanelContainer/VBoxContainer/Slider" to="." method="_on_slider_value_changed"]
+[connection signal="value_changed" from="MarginContainer/MarginContainer/VBoxContainer/GridContainer/EchoWet/PanelContainer/VBoxContainer/Slider" to="." method="_on_slider_value_changed"]
+[connection signal="value_changed" from="MarginContainer/MarginContainer/VBoxContainer/GridContainer/ReverbWet/PanelContainer/VBoxContainer/Slider" to="." method="_on_slider_value_changed"]
 [connection signal="value_changed" from="MarginContainer/MarginContainer/VBoxContainer/GridContainer/EchoDelay/PanelContainer/VBoxContainer/Slider" to="." method="_on_slider_value_changed"]
-[connection signal="value_changed" from="MarginContainer/MarginContainer/VBoxContainer/GridContainer/EchoFeedback/PanelContainer/VBoxContainer/Slider" to="." method="_on_slider_value_changed"]
 [connection signal="value_changed" from="MarginContainer/MarginContainer/VBoxContainer/GridContainer/ReverbRoomSize/PanelContainer/VBoxContainer/Slider" to="." method="_on_slider_value_changed"]
+[connection signal="value_changed" from="MarginContainer/MarginContainer/VBoxContainer/GridContainer/EchoFeedback/PanelContainer/VBoxContainer/Slider" to="." method="_on_slider_value_changed"]
 [connection signal="value_changed" from="MarginContainer/MarginContainer/VBoxContainer/GridContainer/ReverbDampingLevel/PanelContainer/VBoxContainer/Slider" to="." method="_on_slider_value_changed"]
 [connection signal="pressed" from="MarginContainer/MarginContainer/VBoxContainer/HBoxContainerButtons/CloseButton" to="." method="_on_close_button_pressed"]
 
@@ -253,7 +275,9 @@ text = "Close"
 [editable path="MarginContainer/MarginContainer/VBoxContainer/GridContainer/Decay"]
 [editable path="MarginContainer/MarginContainer/VBoxContainer/GridContainer/Sustain"]
 [editable path="MarginContainer/MarginContainer/VBoxContainer/GridContainer/Release"]
+[editable path="MarginContainer/MarginContainer/VBoxContainer/GridContainer/EchoWet"]
+[editable path="MarginContainer/MarginContainer/VBoxContainer/GridContainer/ReverbWet"]
 [editable path="MarginContainer/MarginContainer/VBoxContainer/GridContainer/EchoDelay"]
-[editable path="MarginContainer/MarginContainer/VBoxContainer/GridContainer/EchoFeedback"]
 [editable path="MarginContainer/MarginContainer/VBoxContainer/GridContainer/ReverbRoomSize"]
+[editable path="MarginContainer/MarginContainer/VBoxContainer/GridContainer/EchoFeedback"]
 [editable path="MarginContainer/MarginContainer/VBoxContainer/GridContainer/ReverbDampingLevel"]

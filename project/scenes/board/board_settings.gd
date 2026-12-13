@@ -14,11 +14,15 @@ class_name BoardSettings
 @onready var decay: SliderControl = $MarginContainer/MarginContainer/VBoxContainer/GridContainer/Decay
 @onready var sustain: SliderControl = $MarginContainer/MarginContainer/VBoxContainer/GridContainer/Sustain
 @onready var release: SliderControl = $MarginContainer/MarginContainer/VBoxContainer/GridContainer/Release
+@onready var echo_wet: SliderControl = $MarginContainer/MarginContainer/VBoxContainer/GridContainer/EchoWet
 @onready var echo_delay: SliderControl = $MarginContainer/MarginContainer/VBoxContainer/GridContainer/EchoDelay
 @onready var echo_feedback: SliderControl = $MarginContainer/MarginContainer/VBoxContainer/GridContainer/EchoFeedback
+@onready var reverb_wet: SliderControl = $MarginContainer/MarginContainer/VBoxContainer/GridContainer/ReverbWet
 @onready var reverb_room_size: SliderControl = $MarginContainer/MarginContainer/VBoxContainer/GridContainer/ReverbRoomSize
 @onready var reverb_damping_level: SliderControl = $MarginContainer/MarginContainer/VBoxContainer/GridContainer/ReverbDampingLevel
 @onready var test_board: Board = $MarginContainer/MarginContainer/VBoxContainer/TestBoard
+
+
 
 
 @export
@@ -53,8 +57,10 @@ func set_board_values(board: Board) -> void:
 	board.decay = decay.slider.value
 	board.sustain = sustain.slider.value
 	board.release = release.slider.value
+	board.echo_wet = echo_wet.slider.value
 	board.echo_delay = echo_delay.slider.value
 	board.echo_feedback = echo_feedback.slider.value
+	board.reverb_wet = reverb_wet.slider.value
 	board.reverb_room_size = reverb_room_size.slider.value
 	board.reverb_damping = reverb_damping_level.slider.value
 	board.build_voices()
@@ -85,8 +91,10 @@ func set_settings_values(board: Board) -> void:
 	decay.slider.value = board.decay
 	sustain.slider.value = board.sustain
 	release.slider.value = board.release
+	echo_wet.slider.value = board.echo_wet
 	echo_delay.slider.value = board.echo_delay
 	echo_feedback.slider.value = board.echo_feedback
+	reverb_wet.slider.value = board.reverb_wet
 	reverb_room_size.slider.value = board.reverb_room_size
 	reverb_damping_level.slider.value = board.reverb_damping
 
