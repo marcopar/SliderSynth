@@ -3,6 +3,18 @@
 [ext_resource type="PackedScene" uid="uid://p53bf2mp512o" path="res://scenes/board/board.tscn" id="1_hyk8p"]
 [ext_resource type="Script" uid="uid://dpsgm530xbm3o" path="res://scenes/main/main.gd" id="1_iuonh"]
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1n6bp"]
+bg_color = Color(0.6, 0.6, 0.6, 0.15686275)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_iuonh"]
+bg_color = Color(0.6, 0.6, 0.6, 0.15686275)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_k2fmo"]
+bg_color = Color(0.6, 0.6, 0.6, 0.15686275)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_l3cfh"]
+bg_color = Color(0.6, 0.6, 0.6, 0.15686275)
+
 [node name="Main" type="Control" unique_id=962121432]
 layout_mode = 3
 anchors_preset = 15
@@ -38,6 +50,7 @@ anchor_right = 1.0
 offset_left = -64.0
 offset_bottom = 64.0
 grow_horizontal = 0
+theme_override_styles/normal = SubResource("StyleBoxFlat_1n6bp")
 
 [node name="GreenBoard" parent="VBoxContainer" unique_id=1955030298 instance=ExtResource("1_hyk8p")]
 layout_mode = 2
@@ -55,6 +68,7 @@ anchor_right = 1.0
 offset_left = -64.0
 offset_bottom = 64.0
 grow_horizontal = 0
+theme_override_styles/normal = SubResource("StyleBoxFlat_iuonh")
 
 [node name="CyanBoard" parent="VBoxContainer" unique_id=785175181 instance=ExtResource("1_hyk8p")]
 layout_mode = 2
@@ -71,6 +85,7 @@ anchor_right = 1.0
 offset_left = -64.0
 offset_bottom = 64.0
 grow_horizontal = 0
+theme_override_styles/normal = SubResource("StyleBoxFlat_k2fmo")
 
 [node name="YellowBoard" parent="VBoxContainer" unique_id=2011065176 instance=ExtResource("1_hyk8p")]
 layout_mode = 2
@@ -88,6 +103,7 @@ anchor_right = 1.0
 offset_left = -64.0
 offset_bottom = 64.0
 grow_horizontal = 0
+theme_override_styles/normal = SubResource("StyleBoxFlat_l3cfh")
 
 [connection signal="pressed" from="VBoxContainer/RedBoard/RedSettingsButton" to="." method="_on_red_settings_button_pressed"]
 [connection signal="pressed" from="VBoxContainer/GreenBoard/GreenSettingsButton" to="." method="_on_green_settings_button_pressed"]

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bwmr7yt3jkj1u"
-path="res://.godot/imported/circle_48dp_FFFFFF_FILL1_wght400_GRAD0_opsz48.png-2aaf61fd7d4fddac121cac1dd788377d.ctex"
+uid="uid://c1wicww5gum0t"
+path="res://.godot/imported/1white.svg-3f57b446dc98caa8ee39cba78c3980f8.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/circle_48dp_FFFFFF_FILL1_wght400_GRAD0_opsz48.png"
-dest_files=["res://.godot/imported/circle_48dp_FFFFFF_FILL1_wght400_GRAD0_opsz48.png-2aaf61fd7d4fddac121cac1dd788377d.ctex"]
+source_file="res://assets/1white.svg"
+dest_files=["res://.godot/imported/1white.svg-3f57b446dc98caa8ee39cba78c3980f8.ctex"]
 
 [params]
 
@@ -24,7 +24,7 @@ compress/rdo_quality_loss=0.0
 compress/hdr_compression=1
 compress/normal_map=0
 compress/channel_pack=0
-mipmaps/generate=false
+mipmaps/generate=true
 mipmaps/limit=-1
 mipmaps/preserve_alpha_test_coverage=false
 mipmaps/alpha_test_threshold=0.5
@@ -41,3 +41,6 @@ process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
 process/size_limit=0
 detect_3d/compress_to=1
+svg/scale=5.0
+editor/scale_with_editor_scale=false
+editor/convert_colors_with_editor_theme=false

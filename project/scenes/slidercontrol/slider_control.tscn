@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://bi05i5324hbes"]
 
 [ext_resource type="Script" uid="uid://6u0l3l1ui151" path="res://scenes/slidercontrol/slider_control.gd" id="1_mf0k3"]
-[ext_resource type="Texture2D" uid="uid://bwmr7yt3jkj1u" path="res://assets/circle_48dp_FFFFFF_FILL1_wght400_GRAD0_opsz48.png" id="2_ck6rm"]
+[ext_resource type="Texture2D" uid="uid://bwmr7yt3jkj1u" path="res://assets/slider_handle.png" id="2_ck6rm"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_r4oya"]
 font_size = 32

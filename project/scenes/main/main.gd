@@ -5,6 +5,8 @@ const BOARD_SETTINGS = preload("uid://cojcjbjlap7p0")
 
 const DIALOGS_GROUP: String = "DIALOGS"
 
+var number_of_boards: int = 1
+
 @onready var red_board: Board = $VBoxContainer/RedBoard
 @onready var green_board: Board = $VBoxContainer/GreenBoard
 @onready var cyan_board: Board = $VBoxContainer/CyanBoard
@@ -12,7 +14,27 @@ const DIALOGS_GROUP: String = "DIALOGS"
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	pass
+	red_board.visible = false
+	green_board.visible = false
+	cyan_board.visible = false
+	yellow_board.visible = false
+	match(number_of_boards):
+			1:
+				red_board.visible = true
+			2:
+				red_board.visible = true
+				green_board.visible = true
+			3:
+				red_board.visible = true
+				green_board.visible = true
+				cyan_board.visible = true
+			4:
+				red_board.visible = true
+				green_board.visible = true
+				cyan_board.visible = true
+				yellow_board.visible = true
+			_:
+				red_board.visible = true
 
 func open_settings_dialog(board: Board) -> void:
 	if get_tree().get_nodes_in_group(DIALOGS_GROUP).size() > 0:
@@ -49,3 +71,7 @@ func _on_yellow_settings_button_pressed() -> void:
 	yellow_board.build_effects()
 	
 	open_settings_dialog(yellow_board)
+
+func _notification(what):
+	if what == NOTIFICATION_WM_GO_BACK_REQUEST:
+		get_tree().change_scene_to_file.call_deferred("res://scenes/menu/menu.tscn")

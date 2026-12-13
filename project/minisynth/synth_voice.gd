@@ -40,10 +40,15 @@ var release_seconds: float = 0.15:
 	set(value):
 		if _valid_time(value, "release_seconds"):
 			release_seconds = value
-var volume: float = 0.25:
+var volume: float:
+	get:
+		return _volume
 	set(value):
 		if _valid_handle("volume") and _valid_level(value, "SynthVoice.volume"):
-			volume = value
+			_volume = value
+			_sweep_changes_volume = false
+			if not _sweep_changes_pitch:
+				_sweep_remaining = 0
 
 var _sample_rate: float
 var _phase_scale: float
@@ -53,9 +58,14 @@ var _custom_reference_hz := 440.0
 var _attached := true
 var _phase := 0.0
 var _frequency := 0.0
+var _volume := 0.25
 var _sweep_remaining := 0
-var _sweep_step := 0.0
-var _sweep_target := 0.0
+var _sweep_changes_pitch := false
+var _sweep_pitch_step := 0.0
+var _sweep_pitch_target := 0.0
+var _sweep_changes_volume := false
+var _sweep_volume_step := 0.0
+var _sweep_volume_target := 0.0
 var _stage: _Stage = _Stage.OFF
 var _level := 0.0
 var _ramp_remaining := 0
@@ -90,19 +100,32 @@ func note_off() -> bool:
 	return true
 
 
-## Linear glide for a held note; zero seconds changes pitch immediately. False on rejection.
-func sweep_to(frequency_hz: float, duration_seconds: float) -> bool:
-	if not _valid_frequency(frequency_hz, "sweep_to") or not _valid_time(duration_seconds, "sweep_to"):
+## Glides a held note to the target pitch and gain, skipping unchanged values.
+## Zero seconds applies the targets immediately. Returns false on rejection.
+func sweep_to(frequency_hz: float, target_volume: float, duration_seconds: float) -> bool:
+	if not _valid_frequency(frequency_hz, "sweep_to") \
+			or not _valid_level(target_volume, "SynthVoice.sweep_to (target_volume)") \
+			or not _valid_time(duration_seconds, "sweep_to"):
 		return false
 	if _stage == _Stage.OFF or _stage == _Stage.RELEASE:
 		push_error("SynthVoice.sweep_to: a held note is required.")
 		return false
-	_sweep_target = frequency_hz
+	_sweep_changes_pitch = frequency_hz != _frequency
+	_sweep_changes_volume = target_volume != _volume
+	if not _sweep_changes_pitch and not _sweep_changes_volume:
+		_sweep_remaining = 0
+		return true
 	_sweep_remaining = roundi(duration_seconds * _sample_rate)
 	if _sweep_remaining == 0:
 		_frequency = frequency_hz
-	else:
-		_sweep_step = (frequency_hz - _frequency) / _sweep_remaining
+		_volume = target_volume
+		return true
+	if _sweep_changes_pitch:
+		_sweep_pitch_target = frequency_hz
+		_sweep_pitch_step = (frequency_hz - _frequency) / _sweep_remaining
+	if _sweep_changes_volume:
+		_sweep_volume_target = target_volume
+		_sweep_volume_step = (target_volume - _volume) / _sweep_remaining
 	return true
 
 
@@ -147,15 +170,17 @@ func _mix_into(buffer: PackedFloat32Array) -> void:
 				_finish_ramp()
 		elif _stage == _Stage.SUSTAIN:
 			_level = sustain_level
-		buffer[i] += table[int(_phase)] * _level * volume
+		buffer[i] += table[int(_phase)] * _level * _volume
 		_phase += _frequency * _phase_scale
 		if _phase >= table_size:
 			_phase = fmod(_phase, table_size)
 		if _sweep_remaining > 0:
-			_frequency += _sweep_step
 			_sweep_remaining -= 1
-			if _sweep_remaining == 0:
-				_frequency = _sweep_target
+			var finished := _sweep_remaining == 0
+			if _sweep_changes_pitch:
+				_frequency = _sweep_pitch_target if finished else _frequency + _sweep_pitch_step
+			if _sweep_changes_volume:
+				_volume = _sweep_volume_target if finished else _volume + _sweep_volume_step
 
 
 func _install_custom(table: PackedFloat32Array, reference_hz: float) -> void:

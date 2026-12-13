@@ -12,7 +12,7 @@ var volume: float = 0.8:
 		if SynthVoice._valid_level(value, "MiniSynth.volume"):
 			volume = value
 ## Requested generator buffer in seconds; set only while outside the scene tree.
-var buffer_seconds: float = 0.03:
+var buffer_seconds: float = 0.06:
 	set(value):
 		if is_inside_tree():
 			push_error("MiniSynth.buffer_seconds: set before adding the synth to the tree.")

@@ -94,14 +94,17 @@ func _on_main_area_gui_input(event: InputEvent) -> void:
 		var touchEvent: InputEventScreenTouch = event
 		if touchEvent.pressed:
 			var frequency: float = calculate_frequency(touchEvent.position.x)
+			var volume: float = (main_area.size.y - touchEvent.position.y) / main_area.size.y
 			voices[touchEvent.index].note_on(frequency)
+			voices[touchEvent.index].volume = volume
 			update_label()
 		else:
 			voices[touchEvent.index].note_off()
 	if event is InputEventScreenDrag:
 		var dragEvent: InputEventScreenDrag = event
 		var frequency: float = calculate_frequency(dragEvent.position.x)
-		voices[dragEvent.index].sweep_to(frequency, 0)
+		var volume: float = (main_area.size.y - dragEvent.position.y) / main_area.size.y
+		voices[dragEvent.index].sweep_to(frequency, volume, 0)
 		update_label()
 
 func update_label() -> void:
@@ -118,11 +121,11 @@ func load_config() -> void:
 	var error: Error = config_file.load(filename)
 	
 	if error != OK:
-		print("Settings file error, creating default config")
+		print("Settings file error, creating default config %s" % filename)
 		config_file.save(filename)
 		error = config_file.load(filename)
 		if error != OK:
-			print("Settings file error")
+			print("Settings file error %s" % filename)
 			return
 		
 	waveform = SynthVoice.Waveform.values()[(config_file.get_value("Settings", "waveform", SynthVoice.Waveform.SINE))]

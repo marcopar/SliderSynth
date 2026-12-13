@@ -1,0 +1,93 @@
+[gd_scene format=3 uid="uid://dnpupeno51ry7"]
+
+[ext_resource type="Script" uid="uid://pd0pd15hh3jy" path="res://scenes/menu/menu.gd" id="1_r8yej"]
+[ext_resource type="Texture2D" uid="uid://bgig4ps8oib55" path="res://assets/slidersynth_transparent.png" id="1_y1o0p"]
+[ext_resource type="Texture2D" uid="uid://c1wicww5gum0t" path="res://assets/1white.svg" id="2_r8yej"]
+[ext_resource type="Texture2D" uid="uid://br8rognv2jq4s" path="res://assets/2white.svg" id="4_3y2rt"]
+[ext_resource type="Texture2D" uid="uid://b7hl8kuh8edll" path="res://assets/3white.svg" id="5_t0a87"]
+[ext_resource type="Texture2D" uid="uid://lcqc07jpne34" path="res://assets/4white.svg" id="6_qo0fc"]
+[ext_resource type="Texture2D" uid="uid://hmlx5qaccmby" path="res://assets/play.svg" id="7_3y2rt"]
+
+[sub_resource type="ButtonGroup" id="ButtonGroup_3y2rt"]
+
+[node name="Menu" type="Control" unique_id=540048953]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_r8yej")
+
+[node name="Background" type="ColorRect" parent="." unique_id=1513062394]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.039215688, 0.039215688, 0.039215688, 1)
+
+[node name="MainContainer" type="MarginContainer" parent="Background" unique_id=2052144749]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 50
+theme_override_constants/margin_top = 50
+theme_override_constants/margin_right = 50
+theme_override_constants/margin_bottom = 50
+
+[node name="Logo" type="TextureRect" parent="Background/MainContainer" unique_id=1974352207]
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 0
+texture = ExtResource("1_y1o0p")
+stretch_mode = 5
+
+[node name="BoardsContainer" type="HBoxContainer" parent="Background/MainContainer" unique_id=2050983655]
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 4
+
+[node name="Button1" type="TextureButton" parent="Background/MainContainer/BoardsContainer" unique_id=1465332213]
+self_modulate = Color(1, 1, 1, 0.5019608)
+layout_mode = 2
+toggle_mode = true
+button_group = SubResource("ButtonGroup_3y2rt")
+texture_normal = ExtResource("2_r8yej")
+
+[node name="Button2" type="TextureButton" parent="Background/MainContainer/BoardsContainer" unique_id=61768489]
+self_modulate = Color(1, 1, 1, 0.5019608)
+layout_mode = 2
+toggle_mode = true
+button_group = SubResource("ButtonGroup_3y2rt")
+texture_normal = ExtResource("4_3y2rt")
+
+[node name="Button3" type="TextureButton" parent="Background/MainContainer/BoardsContainer" unique_id=97699256]
+self_modulate = Color(1, 1, 1, 0.5019608)
+layout_mode = 2
+toggle_mode = true
+button_group = SubResource("ButtonGroup_3y2rt")
+texture_normal = ExtResource("5_t0a87")
+
+[node name="Button4" type="TextureButton" parent="Background/MainContainer/BoardsContainer" unique_id=1237510868]
+self_modulate = Color(1, 1, 1, 0.5019608)
+layout_mode = 2
+toggle_mode = true
+button_group = SubResource("ButtonGroup_3y2rt")
+texture_normal = ExtResource("6_qo0fc")
+
+[node name="TextureButton" type="TextureButton" parent="Background/MainContainer" unique_id=294048064]
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 8
+texture_normal = ExtResource("7_3y2rt")
+
+[connection signal="toggled" from="Background/MainContainer/BoardsContainer/Button1" to="." method="_on_button_1_toggled"]
+[connection signal="toggled" from="Background/MainContainer/BoardsContainer/Button2" to="." method="_on_button_2_toggled"]
+[connection signal="toggled" from="Background/MainContainer/BoardsContainer/Button3" to="." method="_on_button_3_toggled"]
+[connection signal="toggled" from="Background/MainContainer/BoardsContainer/Button4" to="." method="_on_button_4_toggled"]
+[connection signal="pressed" from="Background/MainContainer/TextureButton" to="." method="_on_texture_button_pressed"]

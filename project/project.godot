@@ -11,8 +11,9 @@ config_version=5
 [application]
 
 config/name="SliderSynth"
-config/version="3.1.1"
-run/main_scene="uid://cc6lk7vc8gjft"
+config/version="3.2.0"
+run/main_scene="uid://dnpupeno51ry7"
+config/quit_on_go_back=false
 config/features=PackedStringArray("4.8", "GL Compatibility")
 boot_splash/image="uid://bgig4ps8oib55"
 config/icon="uid://bj4ojl4c5am40"
