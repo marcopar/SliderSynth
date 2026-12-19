@@ -8,8 +8,13 @@
 [ext_resource type="Texture2D" uid="uid://lcqc07jpne34" path="res://assets/4white.svg" id="6_qo0fc"]
 [ext_resource type="Texture2D" uid="uid://hmlx5qaccmby" path="res://assets/play.svg" id="7_3y2rt"]
 [ext_resource type="Texture2D" uid="uid://dqma3yf6qhb3" path="res://assets/settings.svg" id="8_t0a87"]
+[ext_resource type="FontFile" uid="uid://bjpantmjn2ay1" path="res://assets/Nunito-Light.ttf" id="9_qo0fc"]
 
 [sub_resource type="ButtonGroup" id="ButtonGroup_3y2rt"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_n0d5y"]
+font = ExtResource("9_qo0fc")
+font_size = 24
 
 [node name="Menu" type="Control" unique_id=540048953]
 layout_mode = 3
@@ -94,6 +99,13 @@ layout_mode = 2
 size_flags_horizontal = 0
 size_flags_vertical = 8
 texture_normal = ExtResource("8_t0a87")
+
+[node name="Version" type="Label" parent="Background/MainContainer" unique_id=1929947826]
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 0
+text = "---"
+label_settings = SubResource("LabelSettings_n0d5y")
 
 [connection signal="toggled" from="Background/MainContainer/BoardsContainer/Button1" to="." method="_on_button_board_toggled"]
 [connection signal="toggled" from="Background/MainContainer/BoardsContainer/Button2" to="." method="_on_button_board_toggled"]

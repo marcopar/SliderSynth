@@ -74,7 +74,6 @@ func _notification(what):
 	if what == NOTIFICATION_WM_GO_BACK_REQUEST:
 		_go_to_menu()
 
-
 func _on_back_button_pressed() -> void:
 	_go_to_menu()
 	
