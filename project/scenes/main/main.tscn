@@ -2,6 +2,8 @@
 
 [ext_resource type="PackedScene" uid="uid://p53bf2mp512o" path="res://scenes/board/board.tscn" id="1_hyk8p"]
 [ext_resource type="Script" uid="uid://dpsgm530xbm3o" path="res://scenes/main/main.gd" id="1_iuonh"]
+[ext_resource type="Texture2D" uid="uid://nusnpl52ojx" path="res://assets/board_settings.svg" id="3_k2fmo"]
+[ext_resource type="Texture2D" uid="uid://drx8agl1jwj0t" path="res://assets/back.svg" id="4_l3cfh"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1n6bp"]
 bg_color = Color(0.6, 0.6, 0.6, 0.15686275)
@@ -42,6 +44,7 @@ first_octave = -1
 number_of_octaves = 11
 
 [node name="RedSettingsButton" type="Button" parent="VBoxContainer/RedBoard" unique_id=1010187072]
+self_modulate = Color(1, 1, 1, 0.15686275)
 custom_minimum_size = Vector2(64, 64)
 layout_mode = 1
 anchors_preset = 1
@@ -51,6 +54,22 @@ offset_left = -64.0
 offset_bottom = 64.0
 grow_horizontal = 0
 theme_override_styles/normal = SubResource("StyleBoxFlat_1n6bp")
+icon = ExtResource("3_k2fmo")
+flat = true
+icon_alignment = 1
+expand_icon = true
+
+[node name="BackButton" type="Button" parent="VBoxContainer/RedBoard" unique_id=171207716]
+self_modulate = Color(1, 1, 1, 0.15686275)
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 1
+offset_right = 64.0
+offset_bottom = 64.0
+theme_override_styles/normal = SubResource("StyleBoxFlat_1n6bp")
+icon = ExtResource("4_l3cfh")
+flat = true
+icon_alignment = 1
+expand_icon = true
 
 [node name="GreenBoard" parent="VBoxContainer" unique_id=1955030298 instance=ExtResource("1_hyk8p")]
 layout_mode = 2
@@ -60,6 +79,7 @@ border_color = Color(0, 1, 0, 1)
 first_octave = 2
 
 [node name="GreenSettingsButton" type="Button" parent="VBoxContainer/GreenBoard" unique_id=1897484140]
+self_modulate = Color(1, 1, 1, 0.15686275)
 custom_minimum_size = Vector2(64, 64)
 layout_mode = 1
 anchors_preset = 1
@@ -69,6 +89,21 @@ offset_left = -64.0
 offset_bottom = 64.0
 grow_horizontal = 0
 theme_override_styles/normal = SubResource("StyleBoxFlat_iuonh")
+icon = ExtResource("3_k2fmo")
+flat = true
+expand_icon = true
+
+[node name="BackButton" type="Button" parent="VBoxContainer/GreenBoard" unique_id=853059051]
+self_modulate = Color(1, 1, 1, 0.15686275)
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 0
+offset_right = 64.0
+offset_bottom = 64.0
+theme_override_styles/normal = SubResource("StyleBoxFlat_1n6bp")
+icon = ExtResource("4_l3cfh")
+flat = true
+icon_alignment = 1
+expand_icon = true
 
 [node name="CyanBoard" parent="VBoxContainer" unique_id=785175181 instance=ExtResource("1_hyk8p")]
 layout_mode = 2
@@ -77,6 +112,7 @@ board_name = "CyanBoard"
 border_color = Color(0, 1, 1, 1)
 
 [node name="CyanSettingsButton" type="Button" parent="VBoxContainer/CyanBoard" unique_id=507382019]
+self_modulate = Color(1, 1, 1, 0.15686275)
 custom_minimum_size = Vector2(64, 64)
 layout_mode = 1
 anchors_preset = 1
@@ -86,6 +122,21 @@ offset_left = -64.0
 offset_bottom = 64.0
 grow_horizontal = 0
 theme_override_styles/normal = SubResource("StyleBoxFlat_k2fmo")
+icon = ExtResource("3_k2fmo")
+flat = true
+expand_icon = true
+
+[node name="BackButton" type="Button" parent="VBoxContainer/CyanBoard" unique_id=634774543]
+self_modulate = Color(1, 1, 1, 0.15686275)
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 0
+offset_right = 64.0
+offset_bottom = 64.0
+theme_override_styles/normal = SubResource("StyleBoxFlat_1n6bp")
+icon = ExtResource("4_l3cfh")
+flat = true
+icon_alignment = 1
+expand_icon = true
 
 [node name="YellowBoard" parent="VBoxContainer" unique_id=2011065176 instance=ExtResource("1_hyk8p")]
 layout_mode = 2
@@ -95,6 +146,7 @@ border_color = Color(1, 1, 0, 1)
 first_octave = 6
 
 [node name="YellowSettingsButton" type="Button" parent="VBoxContainer/YellowBoard" unique_id=1731831453]
+self_modulate = Color(1, 1, 1, 0.15686275)
 custom_minimum_size = Vector2(64, 64)
 layout_mode = 1
 anchors_preset = 1
@@ -104,8 +156,27 @@ offset_left = -64.0
 offset_bottom = 64.0
 grow_horizontal = 0
 theme_override_styles/normal = SubResource("StyleBoxFlat_l3cfh")
+icon = ExtResource("3_k2fmo")
+flat = true
+expand_icon = true
+
+[node name="BackButton" type="Button" parent="VBoxContainer/YellowBoard" unique_id=128692962]
+self_modulate = Color(1, 1, 1, 0.15686275)
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 0
+offset_right = 64.0
+offset_bottom = 64.0
+theme_override_styles/normal = SubResource("StyleBoxFlat_1n6bp")
+icon = ExtResource("4_l3cfh")
+flat = true
+icon_alignment = 1
+expand_icon = true
 
 [connection signal="pressed" from="VBoxContainer/RedBoard/RedSettingsButton" to="." method="_on_red_settings_button_pressed"]
+[connection signal="pressed" from="VBoxContainer/RedBoard/BackButton" to="." method="_on_back_button_pressed"]
 [connection signal="pressed" from="VBoxContainer/GreenBoard/GreenSettingsButton" to="." method="_on_green_settings_button_pressed"]
+[connection signal="pressed" from="VBoxContainer/GreenBoard/BackButton" to="." method="_on_back_button_pressed"]
 [connection signal="pressed" from="VBoxContainer/CyanBoard/CyanSettingsButton" to="." method="_on_cyan_settings_button_pressed"]
+[connection signal="pressed" from="VBoxContainer/CyanBoard/BackButton" to="." method="_on_back_button_pressed"]
 [connection signal="pressed" from="VBoxContainer/YellowBoard/YellowSettingsButton" to="." method="_on_yellow_settings_button_pressed"]
+[connection signal="pressed" from="VBoxContainer/YellowBoard/BackButton" to="." method="_on_back_button_pressed"]

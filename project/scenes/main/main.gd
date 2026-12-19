@@ -1,11 +1,9 @@
 extends Control
 
 class_name Main
+
 const BOARD_SETTINGS = preload("uid://cojcjbjlap7p0")
-
 const DIALOGS_GROUP: String = "DIALOGS"
-
-var number_of_boards: int = 1
 
 @onready var red_board: Board = $VBoxContainer/RedBoard
 @onready var green_board: Board = $VBoxContainer/GreenBoard
@@ -18,7 +16,7 @@ func _ready() -> void:
 	green_board.visible = false
 	cyan_board.visible = false
 	yellow_board.visible = false
-	match(number_of_boards):
+	match(GlobalSettings.number_of_boards):
 			1:
 				red_board.visible = true
 			2:
@@ -74,4 +72,11 @@ func _on_yellow_settings_button_pressed() -> void:
 
 func _notification(what):
 	if what == NOTIFICATION_WM_GO_BACK_REQUEST:
-		get_tree().change_scene_to_file.call_deferred("res://scenes/menu/menu.tscn")
+		_go_to_menu()
+
+
+func _on_back_button_pressed() -> void:
+	_go_to_menu()
+	
+func _go_to_menu() -> void:
+	get_tree().change_scene_to_file.call_deferred("res://scenes/menu/menu.tscn")

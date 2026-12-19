@@ -1,0 +1,271 @@
+[gd_scene format=3 uid="uid://cg0tbaji0dkio"]
+
+[ext_resource type="Texture2D" uid="uid://t6kfyghgvm1b" path="res://assets/check.svg" id="1_26ncd"]
+[ext_resource type="Script" uid="uid://dn05vkyqsa0od" path="res://scenes/settings/settings.gd" id="1_tt6xx"]
+[ext_resource type="FontFile" uid="uid://bjpantmjn2ay1" path="res://assets/Nunito-Light.ttf" id="3_1slea"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_m3rt0"]
+font = ExtResource("3_1slea")
+font_size = 48
+
+[sub_resource type="ButtonGroup" id="ButtonGroup_q526u"]
+
+[sub_resource type="ButtonGroup" id="ButtonGroup_uf8ci"]
+
+[node name="Settings" type="Control" unique_id=1585666359]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_tt6xx")
+
+[node name="Background" type="ColorRect" parent="." unique_id=919817932]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.039215688, 0.039215688, 0.039215688, 1)
+
+[node name="MainContainer" type="MarginContainer" parent="Background" unique_id=1427395337]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 50
+theme_override_constants/margin_top = 50
+theme_override_constants/margin_right = 50
+theme_override_constants/margin_bottom = 50
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Background/MainContainer" unique_id=932367517]
+layout_mode = 2
+theme_override_constants/separation = 26
+
+[node name="SampleRate" type="Label" parent="Background/MainContainer/VBoxContainer" unique_id=1443574858]
+layout_mode = 2
+text = "SAMPLE RATE (Hz)"
+label_settings = SubResource("LabelSettings_m3rt0")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Background/MainContainer/VBoxContainer" unique_id=488180386]
+layout_mode = 2
+
+[node name="sr11025" type="Button" parent="Background/MainContainer/VBoxContainer/HBoxContainer" unique_id=1422820940]
+custom_minimum_size = Vector2(400, 200)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_1slea")
+theme_override_font_sizes/font_size = 100
+toggle_mode = true
+button_group = SubResource("ButtonGroup_q526u")
+text = "11025
+"
+flat = true
+icon_alignment = 1
+expand_icon = true
+
+[node name="sr22050" type="Button" parent="Background/MainContainer/VBoxContainer/HBoxContainer" unique_id=1538808923]
+custom_minimum_size = Vector2(400, 200)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_1slea")
+theme_override_font_sizes/font_size = 100
+toggle_mode = true
+button_group = SubResource("ButtonGroup_q526u")
+text = "22050
+"
+flat = true
+icon_alignment = 1
+expand_icon = true
+
+[node name="sr44100" type="Button" parent="Background/MainContainer/VBoxContainer/HBoxContainer" unique_id=405109045]
+custom_minimum_size = Vector2(400, 200)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_1slea")
+theme_override_font_sizes/font_size = 100
+toggle_mode = true
+button_group = SubResource("ButtonGroup_q526u")
+text = "44100
+"
+flat = true
+icon_alignment = 1
+expand_icon = true
+
+[node name="sr48000" type="Button" parent="Background/MainContainer/VBoxContainer/HBoxContainer" unique_id=8338565]
+custom_minimum_size = Vector2(400, 200)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_1slea")
+theme_override_font_sizes/font_size = 100
+toggle_mode = true
+button_group = SubResource("ButtonGroup_q526u")
+text = "48000
+"
+flat = true
+icon_alignment = 1
+expand_icon = true
+
+[node name="Buffer" type="Label" parent="Background/MainContainer/VBoxContainer" unique_id=749323349]
+layout_mode = 2
+text = "BUFFER (ms)"
+label_settings = SubResource("LabelSettings_m3rt0")
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="Background/MainContainer/VBoxContainer" unique_id=78331066]
+layout_mode = 2
+
+[node name="b10" type="Button" parent="Background/MainContainer/VBoxContainer/HBoxContainer2" unique_id=1189533057]
+custom_minimum_size = Vector2(170, 170)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_1slea")
+theme_override_font_sizes/font_size = 100
+toggle_mode = true
+button_group = SubResource("ButtonGroup_uf8ci")
+text = "10
+"
+flat = true
+icon_alignment = 1
+expand_icon = true
+
+[node name="b20" type="Button" parent="Background/MainContainer/VBoxContainer/HBoxContainer2" unique_id=227843854]
+custom_minimum_size = Vector2(170, 170)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_1slea")
+theme_override_font_sizes/font_size = 100
+toggle_mode = true
+button_group = SubResource("ButtonGroup_uf8ci")
+text = "20"
+flat = true
+icon_alignment = 1
+expand_icon = true
+
+[node name="b30" type="Button" parent="Background/MainContainer/VBoxContainer/HBoxContainer2" unique_id=2086932523]
+custom_minimum_size = Vector2(170, 170)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_1slea")
+theme_override_font_sizes/font_size = 100
+toggle_mode = true
+button_group = SubResource("ButtonGroup_uf8ci")
+text = "30
+"
+flat = true
+icon_alignment = 1
+expand_icon = true
+
+[node name="b40" type="Button" parent="Background/MainContainer/VBoxContainer/HBoxContainer2" unique_id=127924801]
+custom_minimum_size = Vector2(170, 170)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_1slea")
+theme_override_font_sizes/font_size = 100
+toggle_mode = true
+button_group = SubResource("ButtonGroup_uf8ci")
+text = "40
+"
+flat = true
+icon_alignment = 1
+expand_icon = true
+
+[node name="b50" type="Button" parent="Background/MainContainer/VBoxContainer/HBoxContainer2" unique_id=147857659]
+custom_minimum_size = Vector2(170, 170)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_1slea")
+theme_override_font_sizes/font_size = 100
+toggle_mode = true
+button_group = SubResource("ButtonGroup_uf8ci")
+text = "50
+
+"
+flat = true
+icon_alignment = 1
+expand_icon = true
+
+[node name="b60" type="Button" parent="Background/MainContainer/VBoxContainer/HBoxContainer2" unique_id=1406869352]
+custom_minimum_size = Vector2(170, 170)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_1slea")
+theme_override_font_sizes/font_size = 100
+toggle_mode = true
+button_group = SubResource("ButtonGroup_uf8ci")
+text = "60
+"
+flat = true
+icon_alignment = 1
+expand_icon = true
+
+[node name="b70" type="Button" parent="Background/MainContainer/VBoxContainer/HBoxContainer2" unique_id=1518396578]
+custom_minimum_size = Vector2(170, 170)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_1slea")
+theme_override_font_sizes/font_size = 100
+toggle_mode = true
+button_group = SubResource("ButtonGroup_uf8ci")
+text = "70
+
+"
+flat = true
+icon_alignment = 1
+expand_icon = true
+
+[node name="b80" type="Button" parent="Background/MainContainer/VBoxContainer/HBoxContainer2" unique_id=602777312]
+custom_minimum_size = Vector2(170, 170)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_1slea")
+theme_override_font_sizes/font_size = 100
+toggle_mode = true
+button_group = SubResource("ButtonGroup_uf8ci")
+text = "80
+
+"
+flat = true
+icon_alignment = 1
+expand_icon = true
+
+[node name="b90" type="Button" parent="Background/MainContainer/VBoxContainer/HBoxContainer2" unique_id=794599597]
+custom_minimum_size = Vector2(170, 170)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_1slea")
+theme_override_font_sizes/font_size = 100
+toggle_mode = true
+button_group = SubResource("ButtonGroup_uf8ci")
+text = "90
+"
+flat = true
+icon_alignment = 1
+expand_icon = true
+
+[node name="b100" type="Button" parent="Background/MainContainer/VBoxContainer/HBoxContainer2" unique_id=1362888863]
+custom_minimum_size = Vector2(170, 170)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_1slea")
+theme_override_font_sizes/font_size = 100
+toggle_mode = true
+button_group = SubResource("ButtonGroup_uf8ci")
+text = "100
+
+
+"
+flat = true
+icon_alignment = 1
+expand_icon = true
+
+[node name="Close" type="TextureButton" parent="Background/MainContainer" unique_id=44038586]
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 8
+texture_normal = ExtResource("1_26ncd")
+
+[connection signal="toggled" from="Background/MainContainer/VBoxContainer/HBoxContainer/sr11025" to="." method="_on_samplerate_toggled"]
+[connection signal="toggled" from="Background/MainContainer/VBoxContainer/HBoxContainer/sr22050" to="." method="_on_samplerate_toggled"]
+[connection signal="toggled" from="Background/MainContainer/VBoxContainer/HBoxContainer/sr44100" to="." method="_on_samplerate_toggled"]
+[connection signal="toggled" from="Background/MainContainer/VBoxContainer/HBoxContainer/sr48000" to="." method="_on_samplerate_toggled"]
+[connection signal="toggled" from="Background/MainContainer/VBoxContainer/HBoxContainer2/b10" to="." method="_on_buffer_toggled"]
+[connection signal="toggled" from="Background/MainContainer/VBoxContainer/HBoxContainer2/b20" to="." method="_on_buffer_toggled"]
+[connection signal="toggled" from="Background/MainContainer/VBoxContainer/HBoxContainer2/b30" to="." method="_on_buffer_toggled"]
+[connection signal="toggled" from="Background/MainContainer/VBoxContainer/HBoxContainer2/b40" to="." method="_on_buffer_toggled"]
+[connection signal="toggled" from="Background/MainContainer/VBoxContainer/HBoxContainer2/b50" to="." method="_on_buffer_toggled"]
+[connection signal="toggled" from="Background/MainContainer/VBoxContainer/HBoxContainer2/b60" to="." method="_on_buffer_toggled"]
+[connection signal="toggled" from="Background/MainContainer/VBoxContainer/HBoxContainer2/b70" to="." method="_on_buffer_toggled"]
+[connection signal="toggled" from="Background/MainContainer/VBoxContainer/HBoxContainer2/b80" to="." method="_on_buffer_toggled"]
+[connection signal="toggled" from="Background/MainContainer/VBoxContainer/HBoxContainer2/b90" to="." method="_on_buffer_toggled"]
+[connection signal="toggled" from="Background/MainContainer/VBoxContainer/HBoxContainer2/b100" to="." method="_on_buffer_toggled"]
+[connection signal="pressed" from="Background/MainContainer/Close" to="." method="_on_close_pressed"]

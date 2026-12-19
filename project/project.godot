@@ -20,6 +20,7 @@ config/icon="uid://bj4ojl4c5am40"
 
 [autoload]
 
+GlobalSettings="*uid://ca3l0x68vu66q"
 SignalManager="*uid://d4jm2iv2gtl8w"
 
 [display]

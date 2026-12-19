@@ -16,7 +16,7 @@ var buffer_seconds: float = 0.06:
 	set(value):
 		if is_inside_tree():
 			push_error("MiniSynth.buffer_seconds: set before adding the synth to the tree.")
-		elif not is_finite(value) or value < 0.005 or value > 0.5:
+		elif not is_finite(value) or value < 0.01 or value > 0.1:
 			push_error("MiniSynth.buffer_seconds: expected 0.005 to 0.5 seconds.")
 		else:
 			buffer_seconds = value

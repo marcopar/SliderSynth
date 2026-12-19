@@ -7,6 +7,7 @@
 [ext_resource type="Texture2D" uid="uid://b7hl8kuh8edll" path="res://assets/3white.svg" id="5_t0a87"]
 [ext_resource type="Texture2D" uid="uid://lcqc07jpne34" path="res://assets/4white.svg" id="6_qo0fc"]
 [ext_resource type="Texture2D" uid="uid://hmlx5qaccmby" path="res://assets/play.svg" id="7_3y2rt"]
+[ext_resource type="Texture2D" uid="uid://dqma3yf6qhb3" path="res://assets/settings.svg" id="8_t0a87"]
 
 [sub_resource type="ButtonGroup" id="ButtonGroup_3y2rt"]
 
@@ -41,11 +42,13 @@ theme_override_constants/margin_right = 50
 theme_override_constants/margin_bottom = 50
 
 [node name="Logo" type="TextureRect" parent="Background/MainContainer" unique_id=1974352207]
+custom_minimum_size = Vector2(600, 600)
 layout_mode = 2
 size_flags_horizontal = 0
 size_flags_vertical = 0
 texture = ExtResource("1_y1o0p")
-stretch_mode = 5
+expand_mode = 3
+stretch_mode = 4
 
 [node name="BoardsContainer" type="HBoxContainer" parent="Background/MainContainer" unique_id=2050983655]
 layout_mode = 2
@@ -80,14 +83,21 @@ toggle_mode = true
 button_group = SubResource("ButtonGroup_3y2rt")
 texture_normal = ExtResource("6_qo0fc")
 
-[node name="TextureButton" type="TextureButton" parent="Background/MainContainer" unique_id=294048064]
+[node name="Play" type="TextureButton" parent="Background/MainContainer" unique_id=294048064]
 layout_mode = 2
 size_flags_horizontal = 8
 size_flags_vertical = 8
 texture_normal = ExtResource("7_3y2rt")
 
-[connection signal="toggled" from="Background/MainContainer/BoardsContainer/Button1" to="." method="_on_button_1_toggled"]
-[connection signal="toggled" from="Background/MainContainer/BoardsContainer/Button2" to="." method="_on_button_2_toggled"]
-[connection signal="toggled" from="Background/MainContainer/BoardsContainer/Button3" to="." method="_on_button_3_toggled"]
-[connection signal="toggled" from="Background/MainContainer/BoardsContainer/Button4" to="." method="_on_button_4_toggled"]
-[connection signal="pressed" from="Background/MainContainer/TextureButton" to="." method="_on_texture_button_pressed"]
+[node name="Settings" type="TextureButton" parent="Background/MainContainer" unique_id=1425451891]
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 8
+texture_normal = ExtResource("8_t0a87")
+
+[connection signal="toggled" from="Background/MainContainer/BoardsContainer/Button1" to="." method="_on_button_board_toggled"]
+[connection signal="toggled" from="Background/MainContainer/BoardsContainer/Button2" to="." method="_on_button_board_toggled"]
+[connection signal="toggled" from="Background/MainContainer/BoardsContainer/Button3" to="." method="_on_button_board_toggled"]
+[connection signal="toggled" from="Background/MainContainer/BoardsContainer/Button4" to="." method="_on_button_board_toggled"]
+[connection signal="pressed" from="Background/MainContainer/Play" to="." method="_on_play_pressed"]
+[connection signal="pressed" from="Background/MainContainer/Settings" to="." method="_on_settings_pressed"]

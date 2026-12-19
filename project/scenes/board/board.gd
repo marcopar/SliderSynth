@@ -47,6 +47,8 @@ func _ready() -> void:
 	main_area.color = main_area_color
 	load_config()
 	synth = MiniSynth.new()
+	synth._sample_rate = GlobalSettings.sample_rate
+	synth.buffer_seconds = GlobalSettings.buffer / 1000.0
 	add_child(synth)
 	build_voices()
 	build_effects()
@@ -104,7 +106,7 @@ func _on_main_area_gui_input(event: InputEvent) -> void:
 		var dragEvent: InputEventScreenDrag = event
 		var frequency: float = calculate_frequency(dragEvent.position.x)
 		var volume: float = (main_area.size.y - dragEvent.position.y) / main_area.size.y
-		voices[dragEvent.index].sweep_to(frequency, volume, 0)
+		voices[dragEvent.index].sweep_to(frequency, volume, 0.01)
 		update_label()
 
 func update_label() -> void:
