@@ -1,4 +1,4 @@
-## Wavetable voice mixer. Add to the scene tree to start audio output.
+## Wavetable and noise voice mixer. Add to the scene tree to start audio output.
 class_name MiniSynth
 extends Node
 
@@ -17,7 +17,7 @@ var buffer_seconds: float = 0.06:
 		if is_inside_tree():
 			push_error("MiniSynth.buffer_seconds: set before adding the synth to the tree.")
 		elif not is_finite(value) or value < 0.01 or value > 0.1:
-			push_error("MiniSynth.buffer_seconds: expected 0.005 to 0.5 seconds.")
+			push_error("MiniSynth.buffer_seconds: expected 0.01 to 0.1 seconds.")
 		else:
 			buffer_seconds = value
 
@@ -41,7 +41,7 @@ func create_voice(waveform: SynthVoice.Waveform = SynthVoice.Waveform.SINE) -> S
 	if waveform == SynthVoice.Waveform.CUSTOM:
 		push_error("MiniSynth.create_voice: CUSTOM requires create_custom_voice().")
 		return null
-	if waveform < SynthVoice.Waveform.SINE or waveform > SynthVoice.Waveform.REVERSE_SAWTOOTH:
+	if waveform < SynthVoice.Waveform.SINE or waveform > SynthVoice.Waveform.NOISE:
 		push_error("MiniSynth.create_voice: unknown waveform.")
 		return null
 	var voice := SynthVoice.new(_sample_rate)

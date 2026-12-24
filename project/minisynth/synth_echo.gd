@@ -31,11 +31,14 @@ func _process_block(buffer: PackedFloat32Array) -> void:
 	var wet := wet_level
 	var dry := 1.0 - wet
 	var feedback := feedback_level
+	var unity_feedback := feedback == 1.0
 	var frames := _delay.size()
 	for i in range(buffer.size()):
 		var input := buffer[i]
 		var delayed := _delay[_cursor]
-		_delay[_cursor] = input + feedback * delayed
+		# Bound unity recirculation without clipping the first repeat or hiding numerical faults.
+		var recirculated := clampf(delayed, -1.0, 1.0) if unity_feedback and is_finite(delayed) else delayed
+		_delay[_cursor] = input + feedback * recirculated
 		buffer[i] = dry * input + wet * delayed
 		_cursor += 1
 		if _cursor == frames:

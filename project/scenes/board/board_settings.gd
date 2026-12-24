@@ -21,6 +21,7 @@ class_name BoardSettings
 @onready var reverb_room_size: SliderControl = $MarginContainer/MarginContainer/VBoxContainer/GridContainer/ReverbRoomSize
 @onready var reverb_damping_level: SliderControl = $MarginContainer/MarginContainer/VBoxContainer/GridContainer/ReverbDampingLevel
 @onready var test_board: Board = $MarginContainer/MarginContainer/VBoxContainer/TestBoard
+@onready var noise_button: Button = $MarginContainer/MarginContainer/VBoxContainer/HBoxContainerWaveforms/NoiseButton
 
 
 
@@ -50,6 +51,8 @@ func set_board_values(board: Board) -> void:
 		board.waveform = SynthVoice.Waveform.SAWTOOTH
 	if reverse_sawtooth_button.button_pressed:
 		board.waveform = SynthVoice.Waveform.REVERSE_SAWTOOTH
+	if noise_button.button_pressed:
+		board.waveform = SynthVoice.Waveform.NOISE
 			
 	board.first_octave = int(first_octave.slider.value)
 	board.number_of_octaves = int(number_of_octaves.slider.value)
@@ -70,19 +73,22 @@ func set_board_values(board: Board) -> void:
 func set_settings_values(board: Board) -> void:
 	match(board.waveform):
 		SynthVoice.Waveform.SINE:
-			sine_button.button_pressed = true
+			sine_button.press()
 			pass
 		SynthVoice.Waveform.SQUARE:
-			square_button.button_pressed = true
+			square_button.press()
 			pass
 		SynthVoice.Waveform.TRIANGLE:
-			triangle_button.button_pressed = true
+			triangle_button.press()
 			pass
 		SynthVoice.Waveform.SAWTOOTH:
-			sawtooth_button.button_pressed = true
+			sawtooth_button.press()
 			pass
 		SynthVoice.Waveform.REVERSE_SAWTOOTH:
-			reverse_sawtooth_button.button_pressed = true
+			reverse_sawtooth_button.press()
+			pass
+		SynthVoice.Waveform.NOISE:
+			noise_button.press()
 			pass
 	first_octave.slider.value = board.first_octave
 	number_of_octaves.slider.max_value = 11 - board.first_octave

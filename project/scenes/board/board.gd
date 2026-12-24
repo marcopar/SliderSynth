@@ -89,7 +89,10 @@ func build_effects() -> void:
 	
 	
 func calculate_frequency(x: float) -> float:
-	return 32.7032 * pow(2.0, first_octave - 1 + (x / main_area.size.x) * number_of_octaves)
+	if waveform == SynthVoice.Waveform.NOISE:
+		return -6.0 + (x / main_area.size.x) * 12.0
+	else:
+		return 32.7032 * pow(2.0, first_octave - 1 + (x / main_area.size.x) * number_of_octaves)
 
 func _on_main_area_gui_input(event: InputEvent) -> void:
 	if event is InputEventScreenTouch:
@@ -113,7 +116,10 @@ func update_label() -> void:
 	var frequencies: Array[String]
 	for v in voices:
 		if v.is_active():
-			frequencies.append("%.2f" % v._frequency)
+			if waveform == SynthVoice.Waveform.NOISE:
+				frequencies.append("%.2f" % v._noise_color_db_per_octave)
+			else:
+				frequencies.append("%.2f" % v._frequency)
 	frequencies.sort()
 	label.text = "  ".join(frequencies)
 	

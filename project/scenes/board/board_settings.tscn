@@ -7,6 +7,7 @@
 [ext_resource type="Texture2D" uid="uid://clk62oprjowmf" path="res://assets/sawtooth-wave.svg" id="5_1n6bp"]
 [ext_resource type="Texture2D" uid="uid://cljnfd3tljrlg" path="res://assets/reverse-sawtooth-wave.svg" id="6_y547v"]
 [ext_resource type="PackedScene" uid="uid://bi05i5324hbes" path="res://scenes/slidercontrol/slider_control.tscn" id="6_youy0"]
+[ext_resource type="Texture2D" uid="uid://m1strptpd2f1" path="res://assets/noise.svg" id="7_ru4yx"]
 [ext_resource type="PackedScene" uid="uid://p53bf2mp512o" path="res://scenes/board/board.tscn" id="8_1n6bp"]
 
 [sub_resource type="ButtonGroup" id="ButtonGroup_r4oya"]
@@ -98,6 +99,16 @@ theme_override_font_sizes/font_size = 60
 toggle_mode = true
 button_group = SubResource("ButtonGroup_r4oya")
 icon = ExtResource("6_y547v")
+icon_alignment = 1
+expand_icon = true
+
+[node name="NoiseButton" type="Button" parent="MarginContainer/MarginContainer/VBoxContainer/HBoxContainerWaveforms" unique_id=1535735352]
+custom_minimum_size = Vector2(200, 100)
+layout_mode = 2
+theme_override_font_sizes/font_size = 60
+toggle_mode = true
+button_group = SubResource("ButtonGroup_r4oya")
+icon = ExtResource("7_ru4yx")
 icon_alignment = 1
 expand_icon = true
 
@@ -255,6 +266,7 @@ text = "Close"
 [connection signal="toggled" from="MarginContainer/MarginContainer/VBoxContainer/HBoxContainerWaveforms/TriangleButton" to="." method="_on_settings_changed"]
 [connection signal="toggled" from="MarginContainer/MarginContainer/VBoxContainer/HBoxContainerWaveforms/SawtoothButton" to="." method="_on_settings_changed"]
 [connection signal="toggled" from="MarginContainer/MarginContainer/VBoxContainer/HBoxContainerWaveforms/ReverseSawtoothButton" to="." method="_on_settings_changed"]
+[connection signal="toggled" from="MarginContainer/MarginContainer/VBoxContainer/HBoxContainerWaveforms/NoiseButton" to="." method="_on_settings_changed"]
 [connection signal="value_changed" from="MarginContainer/MarginContainer/VBoxContainer/GridContainer/FirstOctave/PanelContainer/VBoxContainer/Slider" to="." method="_on_first_octave_slider_value_changed"]
 [connection signal="value_changed" from="MarginContainer/MarginContainer/VBoxContainer/GridContainer/NumberOfOctaves/PanelContainer/VBoxContainer/Slider" to="." method="_on_slider_value_changed"]
 [connection signal="value_changed" from="MarginContainer/MarginContainer/VBoxContainer/GridContainer/Attack/PanelContainer/VBoxContainer/Slider" to="." method="_on_slider_value_changed"]
