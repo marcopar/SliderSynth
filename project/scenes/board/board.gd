@@ -92,7 +92,7 @@ func calculate_frequency(x: float) -> float:
 	if waveform == SynthVoice.Waveform.NOISE:
 		return -6.0 + (x / main_area.size.x) * 12.0
 	else:
-		return 32.7032 * pow(2.0, first_octave - 1 + (x / main_area.size.x) * number_of_octaves)
+		return 440.0 * pow(2.0, first_octave - 4.0 - 9.0 / 12.0 + x / main_area.size.x * number_of_octaves)
 
 func _on_main_area_gui_input(event: InputEvent) -> void:
 	if event is InputEventScreenTouch:
